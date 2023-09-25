@@ -56,7 +56,6 @@ func (c *RefreshTokenGrantHandler) HandleTokenEndpointRequest(ctx context.Contex
 	if !request.GetRequestForm().Has("audience") {
 		return c.RefreshTokenGrantHandler.HandleTokenEndpointRequest(ctx, request)
 	}
-
 	// The `audience` parameter has already been parsed into the requested audience when the access request was
 	// created, but the decorated handler overwrites it with the audience of the original request.
 	requestedAudience := request.GetRequestedAudience()
